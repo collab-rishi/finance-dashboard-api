@@ -1,8 +1,12 @@
 package com.rishi.finance_dashboard_api.service;
 
 import com.rishi.finance_dashboard_api.dto.DashboardSummaryResponse;
+import com.rishi.finance_dashboard_api.dto.TransactionRequest;
+import com.rishi.finance_dashboard_api.model.Transaction;
 import com.rishi.finance_dashboard_api.model.TransactionType;
+import com.rishi.finance_dashboard_api.model.User;
 import com.rishi.finance_dashboard_api.repository.TransactionRepository;
+import com.rishi.finance_dashboard_api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +23,7 @@ import java.util.stream.Collectors;
 public class TransactionService {
 
     private final TransactionRepository transactionRepository;
+    private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
     public DashboardSummaryResponse getSummary(UUID userId) {
@@ -44,4 +49,32 @@ public class TransactionService {
                 .build();
 
     }
+
+
+    @Transactional
+    public Transaction createTransaction(TransactionRequest request, UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Transaction transaction = new Transaction();
+        transaction.setUser(user);
+        transaction.setAmount(request.getAmount());
+        transaction.setType(request.getType());
+        transaction.setCategory(request.getCategory());
+        transaction.setTransactionDate(request.getTransactionDate());
+        transaction.setDescription(request.getDescription());
+
+        return transactionRepository.save(transaction);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Transaction> getTransactionsByUser(UUID userId) {
+        return transactionRepository.findByUserIdOrderByTransactionDateDesc(userId);
+    }
+
+
+
+
+
+
 }

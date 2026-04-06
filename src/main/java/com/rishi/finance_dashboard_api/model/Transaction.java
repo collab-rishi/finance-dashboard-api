@@ -1,11 +1,16 @@
 package com.rishi.finance_dashboard_api.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+
+@Entity
+@Table(name = "transactions")
+@Data
 public class Transaction {
 
     @Id
