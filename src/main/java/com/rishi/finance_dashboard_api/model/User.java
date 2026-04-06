@@ -3,7 +3,6 @@ package com.rishi.finance_dashboard_api.model;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import javax.management.relation.Role;
 import java.util.UUID;
 
 @Entity
