@@ -27,3 +27,4 @@ logging:
   level:
     root: INFO
     com.finance.app: DEBUG
+    org.springframework.security: DEBUG

@@ -29,6 +29,3 @@ INSERT INTO roles (name) VALUES ('ADMIN'), ('ANALYST'), ('VIEWER');
 
 CREATE INDEX idx_transactions_user_id ON transactions(user_id);
 CREATE INDEX idx_transactions_date_type ON transactions(transaction_date, type);
-
-INSERT INTO users (email, password_hash, role_id, is_active)
-VALUES ('admin@finance.com', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.7uKCQq2', 1, true);
